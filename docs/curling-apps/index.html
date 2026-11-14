@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+<link rel="icon" href="/docs/images/iconCurlingOne.png">
+<title>Curling Apps — Hackin' Shack</title>
+<meta name="description" content="CurlingOne for Meta Quest, and CurlingSpectator for watching along on PC. Two ways to play, from Hackin' Shack.">
+<style>
+  :root {
+    --ice: #89b78d;
+    --frost: #bddbbf;
+    --ink: #1a293c;
+    --slate: #3c4653;
+    --slate-quiet: #7c8b9a;
+    --granite: #fa3804;
+    --granite-strong: #fa3804;
+    --line: #7a907b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #121821;
+      --frost: #2f3c4b;
+      --ink: #becfe0;
+      --slate: #9ab3cb;
+      --slate-quiet: #6f8092;
+      --granite: #db4e2a;
+      --granite-strong: #db4d29;
+      --line: #2b3743;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ice: #121821;
+    --frost: #2f3c4b;
+    --ink: #becfe0;
+    --slate: #9ab3cb;
+    --slate-quiet: #6f8092;
+    --granite: #db4e2a;
+    --granite-strong: #db4d29;
+    --line: #2b3743;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ice);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 600;
+    text-wrap: balance;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  a { color: var(--granite); }
+  a:hover { color: var(--granite-strong); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+
+  header.site-nav {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark .stone {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  nav.links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  nav.links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  nav.links a:hover { color: var(--granite); }
+
+  /* ---------- hero ---------- */
+
+  section.hero {
+    padding: 64px 0 24px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--granite);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .stone {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  h1.title {
+    font-size: 46px;
+    line-height: 1.1;
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+
+  .lede {
+    margin: 20px auto 0;
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 52ch;
+  }
+
+  /* ---------- generic section ---------- */
+
+  section.block {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .block-head {
+    max-width: 62ch;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .block-head h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .block-head p {
+    color: var(--slate);
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* ---------- project cards ---------- */
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-card {
+    display: block;
+    padding: 28px 28px 26px;
+    background: var(--frost);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .project-card:hover { border-color: var(--granite); }
+
+  .project-card .eyebrow { margin-bottom: 14px; }
+
+  .project-card h3 {
+    font-size: 22px;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+
+  .project-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--slate);
+  }
+
+  .project-card .goto {
+    display: block;
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--granite);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    color: var(--slate-quiet);
+    font-size: 13px;
+  }
+
+  footer.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.site-footer nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  footer.site-footer nav a {
+    color: var(--slate-quiet);
+    text-decoration: none;
+  }
+  footer.site-footer nav a:hover { color: var(--granite); }
+
+  @media (max-width: 760px) {
+    h1.title { font-size: 34px; }
+    .project-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="wordmark" href="/"><span class="stone"></span>Hackin' Shack</a>
+      <nav class="links">
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Curling Apps</div>
+      <h1 class="title">Two ways to play.</h1>
+      <p class="lede">Same game, two ways in: strap on a headset and throw the stone yourself, or pull up a chair and watch the match from your PC.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="project-grid">
+        <a class="project-card" href="/docs/curling/">
+          <div class="eyebrow"><span class="stone"></span>Meta Quest</div>
+          <h3>CurlingOne</h3>
+          <p>A multiplayer virtual reality curling game — real stone delivery, real sweeping, real rules. Solo against AI, or with friends in a private room.</p>
+          <span class="goto">See CurlingOne &rarr;</span>
+        </a>
+        <a class="project-card" href="/docs/curlingspectator/">
+          <div class="eyebrow"><span class="stone"></span>PC companion</div>
+          <h3>CurlingSpectator</h3>
+          <p>Watch a live CurlingOne match from your PC, no headset required — join the room and follow along from the sheet.</p>
+          <span class="goto">See CurlingSpectator &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>&copy; Hackin' Shack</div>
+      <nav>
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+<link rel="icon" href="/docs/images/iconCurlingOne.png">
+<title>CurlingSpectator — Watch CurlingOne on PC</title>
+<meta name="description" content="CurlingSpectator is a free PC companion app for CurlingOne. Join a match's room and watch live from your desktop, no headset required.">
+<style>
+  :root {
+    --ice: #89b78d;
+    --frost: #bddbbf;
+    --ink: #1a293c;
+    --slate: #3c4653;
+    --slate-quiet: #7c8b9a;
+    --granite: #fa3804;
+    --granite-strong: #fa3804;
+    --line: #7a907b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #121821;
+      --frost: #2f3c4b;
+      --ink: #becfe0;
+      --slate: #9ab3cb;
+      --slate-quiet: #6f8092;
+      --granite: #db4e2a;
+      --granite-strong: #db4d29;
+      --line: #2b3743;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ice: #121821;
+    --frost: #2f3c4b;
+    --ink: #becfe0;
+    --slate: #9ab3cb;
+    --slate-quiet: #6f8092;
+    --granite: #db4e2a;
+    --granite-strong: #db4d29;
+    --line: #2b3743;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ice);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 600;
+    text-wrap: balance;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  a { color: var(--granite); }
+  a:hover { color: var(--granite-strong); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+
+  header.site-nav {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark .stone {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  nav.links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  nav.links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  nav.links a:hover { color: var(--granite); }
+
+  /* ---------- hero ---------- */
+
+  section.hero {
+    padding: 72px 0 56px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--granite);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .stone {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  h1.title {
+    font-size: 46px;
+    line-height: 1.1;
+    max-width: 18ch;
+  }
+
+  .lede {
+    margin-top: 20px;
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 56ch;
+  }
+
+  .cta-row {
+    margin-top: 32px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--granite);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--granite-strong); color: #fff; }
+
+  .btn-secondary {
+    background: var(--frost);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover { border-color: var(--granite); color: var(--granite); }
+
+  /* ---------- generic section ---------- */
+
+  section.block {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .block-head {
+    max-width: 62ch;
+    margin-bottom: 28px;
+  }
+
+  .block-head h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .block-head p {
+    color: var(--slate);
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* ---------- feature grid ---------- */
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .feature-card {
+    padding: 20px 22px;
+    background: var(--frost);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .feature-card h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+    color: var(--granite-strong);
+  }
+
+  .feature-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  /* ---------- two-column blocks ---------- */
+
+  .split {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .split p { color: var(--ink); font-size: 15.5px; margin: 12px 0; }
+  .split ul { margin: 12px 0; padding-left: 20px; }
+  .split li { margin: 6px 0; font-size: 15.5px; color: var(--ink); }
+  .split li::marker { color: var(--slate-quiet); }
+
+  .side-card {
+    padding: 22px 24px;
+    background: var(--frost);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  /* ---------- studio section w/ animation ---------- */
+
+  section.studio .split { grid-template-columns: 1fr 260px; }
+
+  #sign-widget {
+    width: 220px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #000;
+    overflow: hidden;
+  }
+
+  /* ---------- footer ---------- */
+
+  footer.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    color: var(--slate-quiet);
+    font-size: 13px;
+  }
+
+  footer.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.site-footer nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  footer.site-footer nav a {
+    color: var(--slate-quiet);
+    text-decoration: none;
+  }
+  footer.site-footer nav a:hover { color: var(--granite); }
+
+  @media (max-width: 760px) {
+    h1.title { font-size: 34px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .split { grid-template-columns: 1fr; }
+    section.studio .split { grid-template-columns: 1fr; }
+    #sign-widget { width: 180px; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="wordmark" href="/"><span class="stone"></span>CurlingSpectator</a>
+      <nav class="links">
+        <a href="/docs/curling/">CurlingOne</a>
+        <a href="/docs/privacy-spectator/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>PC companion app</div>
+      <h1 class="title">Watch the match, no headset required.</h1>
+      <p class="lede">CurlingSpectator is a free companion app that lets you follow a live CurlingOne match from your PC — join the same room the players are in and watch the sheet in real time.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/docs/curling/">Learn about CurlingOne</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>VR Curling Party? Follow all the action.</h2>
+        <p>CurlingSpectator mirrors a live match — it can't affect the game, and it doesn't ask for much to run.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Join with a room name</h3>
+          <p>Sign in with your Meta account and enter the same room name the players are using — no separate setup on their end.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Live, read-only view</h3>
+          <p>Team assignments, positions, scores, and shot outcomes update in real time, straight from the match in progress.</p>
+        </div>
+        <div class="feature-card">
+          <h3>No mic, no camera</h3>
+          <p>CurlingSpectator never accesses your microphone or camera — you just watch and hear the match's in-game audio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <h2>For the people who couldn't grab a headset</h2>
+        <p>Not everyone in the room has a Quest. CurlingSpectator gives friends, family, or a crowd watching on a bigger screen a way to follow along with a match that's already happening — no purchase, no extra hardware.</p>
+      </div>
+      <div class="side-card">
+        <h3 style="margin:0 0 10px;font-size:16px;color:var(--granite-strong);">Free to use</h3>
+        <p style="margin:0;font-size:14.5px;color:var(--ink);">CurlingSpectator is provided as a free companion app. It doesn't process any purchase or payment information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block studio">
+    <div class="wrap split">
+      <div>
+        <h2>Made by Hackin' Shack</h2>
+        <p>CurlingSpectator is built by Hackin' Shack, the same small team behind CurlingOne. Thanks for stopping by.</p>
+      </div>
+      <div id="sign-widget"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>&copy; Hackin' Shack — CurlingSpectator</div>
+      <nav>
+        <a href="/docs/curling/">CurlingOne</a>
+        <a href="/docs/privacy-spectator/">Privacy</a>
+        <a href="/">Hackin' Shack</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.2.0/lib/p5.js"></script>
+  <script>
+    // Minimal color helper — Pulley/Fork_Lift (animation_classes.js) expect a
+    // Globals class with these getters. The full one lives in prototypes.js,
+    // but that file also defines the old site's page/menu framework, which
+    // this page doesn't use, so a small standalone version lives here instead.
+    class Globals {
+      static get_blue() { return color(100, 200, 250, 200); }
+      static get_green() { return color(200, 250, 100, 200); }
+      static get_orange() { return color(250, 200, 100, 200); }
+    }
+  </script>
+  <script src="/docs/js_functions/animation_classes.js?v=2"></script>
+  <script src="/docs/js_functions/sign_animation.js?v=2"></script>
+</body>
+</html>

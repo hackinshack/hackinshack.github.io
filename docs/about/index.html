@@ -1,26 +1,373 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.2.0/lib/p5.js"></script>
-    <link rel="icon" href="/docs/images/logo_square.png">
-    <link rel="stylesheet" type="text/css" href="/docs/css/style.css">
-    <title>Hackin' Shack</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+<link rel="icon" href="/docs/images/logo_square.png">
+<title>About Us — Hackin' Shack</title>
+<meta name="description" content="Hackin' Shack is a registered 501(c)(3) nonprofit organization. 
+  We encourage learning to curl ... and curling to learn.">
+<style>
+  :root {
+    --ice: #89b78d;
+    --frost: #bddbbf;
+    --ink: #1a293c;
+    --slate: #3c4653;
+    --slate-quiet: #7c8b9a;
+    --granite: #fa3804;
+    --granite-strong: #fa3804;
+    --line: #7a907b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #121821;
+      --frost: #2f3c4b;
+      --ink: #becfe0;
+      --slate: #9ab3cb;
+      --slate-quiet: #6f8092;
+      --granite: #db4e2a;
+      --granite-strong: #db4d29;
+      --line: #2b3743;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ice: #121821;
+    --frost: #2f3c4b;
+    --ink: #becfe0;
+    --slate: #9ab3cb;
+    --slate-quiet: #6f8092;
+    --granite: #db4e2a;
+    --granite-strong: #db4d29;
+    --line: #2b3743;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ice);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 600;
+    text-wrap: balance;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  a { color: var(--granite); }
+  a:hover { color: var(--granite-strong); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+
+  header.site-nav {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark .stone {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  nav.links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  nav.links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  nav.links a:hover { color: var(--granite); }
+
+  /* ---------- hero ---------- */
+
+  section.hero {
+    padding: 64px 0 24px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--granite);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .stone {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  h1.title {
+    font-size: 46px;
+    line-height: 1.1;
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+
+  .lede {
+    margin: 20px auto 0;
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 52ch;
+  }
+
+  /* ---------- generic section ---------- */
+
+  section.block {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  section.block .wrap { max-width: 720px; }
+
+  .block-head {
+    max-width: 62ch;
+    margin: 0 0 20px;
+  }
+
+  .block-head h2 {
+    font-size: 24px;
+  }
+
+  section.block p {
+    margin: 14px 0;
+    font-size: 15.5px;
+    color: var(--ink);
+  }
+
+  /* ---------- callout (shared by every section) ---------- */
+
+  .callout {
+    background: var(--frost);
+    border-left: 3px solid var(--granite);
+    border-radius: 0 10px 10px 0;
+    padding: 24px 28px;
+    margin-top: 16px;
+  }
+
+  .callout p {
+    margin: 0;
+    font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .callout a {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* ---------- board ---------- */
+
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .board-card {
+    padding: 20px 20px;
+    background: var(--frost);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .board-card .name {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .board-card .role {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    color: var(--slate-quiet);
+    font-size: 13px;
+  }
+
+  footer.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.site-footer nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  footer.site-footer nav a {
+    color: var(--slate-quiet);
+    text-decoration: none;
+  }
+  footer.site-footer nav a:hover { color: var(--granite); }
+
+  @media (max-width: 760px) {
+    h1.title { font-size: 34px; }
+    .board-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-
 <body>
-    <script src="/docs/js_functions/prototypes.js"></script>
-    <script src="/docs/js_functions/animation_classes.js"></script>
-    <script src="/docs/js_functions/standard_page.js"></script>
-    <script src="about_sketch.js"></script>
-    <div class="container">
-        <header id="heads-up"></header>
-        <menu id="menu_up"></menu>
-        <footer id="menu_down"></footer>
-    </div>
-</body>
 
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="wordmark" href="/"><span class="stone"></span>Hackin' Shack</a>
+      <nav class="links">
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Hackin' Shack</div>
+      <h1 class="title">About Us</h1>
+      <p class="lede">Curling to learn.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Who we are</div>
+      <div class="callout">
+        <p>Hackin' Shack is a registered 501(c)(3) nonprofit organization, dedicated to learning. Our goal is to encourage people of all ages and backgrounds to learn — about curling, and other stuff too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Our story</div>
+      <div class="callout">
+        <p>Two paths converged: a passion for education, and a love of curling.  
+          We've taught in science classrooms at all levels.  
+          And then a bucket list trip introduced us to curling.  
+          And then, some questions.  Why does the stone curl?  How does sweeping work?  
+          Will my wife let me build a curling simulator in the basement?
+          </p>
+
+          <p>Over the next few years, the simulator became a reality and now we take it on the road to spark community interest in curling.
+            We continue to develop enhancements to the simulator and related programming, using profits from the CurlingOne app and via donations.
+          </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Mission</div>
+      <div class="callout">
+        <p>The mission of Hackin' Shack is to promote, encourage, and support educational opportunities, using curling as a conduit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head"><h2>Board</h2></div>
+      <div class="board-grid">
+        <div class="board-card">
+          <div class="name">Christopher Begley</div>
+          <div class="role">President</div>
+        </div>
+        <div class="board-card">
+          <div class="name">Sean McLaughlin</div>
+          <div class="role">Treasurer</div>
+        </div>
+        <div class="board-card">
+          <div class="name">Charles Daniels</div>
+          <div class="role">Clerk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <section class="block">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Contact</div>
+      <div class="callout">
+        <p><a href="mailto:chris@hackinshack.org">chris@hackinshack.org</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>&copy; Hackin' Shack</div>
+      <nav>
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </footer>
+
+</body>
 </html>

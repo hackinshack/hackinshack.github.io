@@ -1,26 +1,382 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
-    <link rel="icon" href="/docs/images/logo_square.png">
-    <script src="https://cdn.jsdelivr.net/npm/p5@1.2.0/lib/p5.js"></script>
-    <link rel="stylesheet" type="text/css" href="/docs/css/style.css">
-    <title>Hackin' Shack</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, width=device-width, viewport-fit=cover">
+<link rel="icon" href="/docs/images/logo_square.png">
+<title>Hackin' Shack</title>
+<meta name="description" content="Hackin' Shack is a small nonprofit using curling to teach curling, and a little science along the way — a physical curling simulator headed for a trailer, plus CurlingOne and CurlingSpectator.">
+<style>
+  :root {
+    --ice: #89b78d;
+    --frost: #bddbbf;
+    --ink: #1a293c;
+    --slate: #3c4653;
+    --slate-quiet: #7c8b9a;
+    --granite: #fa3804;
+    --granite-strong: #fa3804;
+    --line: #7a907b;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ice: #121821;
+      --frost: #2f3c4b;
+      --ink: #becfe0;
+      --slate: #9ab3cb;
+      --slate-quiet: #6f8092;
+      --granite: #db4e2a;
+      --granite-strong: #db4d29;
+      --line: #2b3743;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ice: #121821;
+    --frost: #2f3c4b;
+    --ink: #becfe0;
+    --slate: #9ab3cb;
+    --slate-quiet: #6f8092;
+    --granite: #db4e2a;
+    --granite-strong: #db4d29;
+    --line: #2b3743;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--ice);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-weight: 600;
+    text-wrap: balance;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  a { color: var(--granite); }
+  a:hover { color: var(--granite-strong); }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- nav ---------- */
+
+  header.site-nav {
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: ui-serif, Georgia, serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .wordmark .stone {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  nav.links {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  nav.links a {
+    color: var(--slate);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+
+  nav.links a:hover { color: var(--granite); }
+
+  /* ---------- hero ---------- */
+
+  section.hero {
+    padding: 64px 0 24px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--granite);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .stone {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--granite);
+    flex: none;
+  }
+
+  h1.title {
+    font-size: 46px;
+    line-height: 1.1;
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+
+  .lede {
+    margin: 20px auto 0;
+    font-size: 18px;
+    color: var(--slate);
+    max-width: 52ch;
+  }
+
+  /* ---------- hero animation ---------- */
+
+  .hero-visual {
+    width: min(480px, 86vw);
+    margin: 44px auto 0;
+  }
+
+  #hero-animation {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #000;
+    overflow: hidden;
+  }
+
+  #hero-animation canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  #hero-house {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 4s ease;
+  }
+
+  /* ---------- generic section ---------- */
+
+  section.block {
+    padding: 48px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .block-head {
+    max-width: 62ch;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .block-head h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  .block-head p {
+    color: var(--slate);
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* ---------- project cards ---------- */
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .project-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .project-card {
+    display: block;
+    padding: 26px 26px 24px;
+    background: var(--frost);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .project-card:hover { border-color: var(--granite); }
+
+  .project-card .eyebrow { margin-bottom: 14px; }
+
+  .project-card h3 {
+    font-size: 20px;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+
+  .project-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--slate);
+  }
+
+  .project-card .goto {
+    display: block;
+    margin-top: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--granite);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer.site-footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 56px;
+    color: var(--slate-quiet);
+    font-size: 13px;
+  }
+
+  footer.site-footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer.site-footer nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  footer.site-footer nav a {
+    color: var(--slate-quiet);
+    text-decoration: none;
+  }
+  footer.site-footer nav a:hover { color: var(--granite); }
+
+  @media (max-width: 760px) {
+    h1.title { font-size: 34px; }
+    .project-grid, .project-grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-
 <body>
-    <script src="/docs/js_functions/prototypes.js"></script>
-    <script src="/docs/js_functions/standard_page.js"></script>
-    <script src="/docs/js_functions/animation_classes.js"></script>
-    <script src="home_sketch.js"></script>
-    <div class="container">
-        <header id="heads-up"></header>
-        <menu id="menu_up"></menu>
-        <footer id="menu_down"></footer>
-    </div>
-</body>
 
+  <header class="site-nav">
+    <div class="wrap">
+      <a class="wordmark" href="/"><span class="stone"></span>Hackin' Shack</a>
+      <nav class="links">
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><span class="stone"></span>Hackin' Shack</div>
+      <h1 class="title">Curling to learn.</h1>
+      <p class="lede">Learn about curling. And maybe a little more.</p>
+
+      <div class="hero-visual">
+        <div id="hero-animation">
+          <svg id="hero-house" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <!-- outer band: fills between the 8' ring (r=16.667) and 12' ring (r=25) -->
+            <circle cx="50" cy="50" r="20.833" fill="none" stroke="var(--granite)" stroke-width="8.333"/>
+            <!-- inner band: fills between the 1' button (r=2.083) and 4' ring (r=8.333) -->
+            <circle cx="50" cy="50" r="5.208" fill="none" stroke="var(--granite)" stroke-width="6.25"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>Where to go from here</h2>
+        <p>Who we are, what we're building, and the apps you can use today.</p>
+      </div>
+      <div class="project-grid project-grid-3">
+        <a class="project-card" href="/docs/about/">
+          <div class="eyebrow"><span class="stone"></span>Our nonprofit</div>
+          <h3>About Us</h3>
+          <p>Our story, and how to get in touch.</p>
+          <span class="goto">Meet Hackin' Shack &rarr;</span>
+        </a>
+        <a class="project-card" href="/docs/curling-simulator/">
+          <div class="eyebrow"><span class="stone"></span>No ice? No problem!</div>
+          <h3>Curling Simulator</h3>
+          <p>Can you curl without ice?  Well ...</p>
+          <span class="goto">See the simulator &rarr;</span>
+        </a>
+        <a class="project-card" href="/docs/curling-apps/">
+          <div class="eyebrow"><span class="stone"></span>Available now</div>
+          <h3>Curling Apps</h3>
+          <p>CurlingOne for Meta Quest, and CurlingSpectator for watching along on PC.</p>
+          <span class="goto">See the apps &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>&copy; Hackin' Shack</div>
+      <nav>
+        <a href="/docs/about/">About Us</a>
+        <a href="/docs/curling-simulator/">Curling Simulator</a>
+        <a href="/docs/curling-apps/">Curling Apps</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.2.0/lib/p5.js"></script>
+  <script>
+    // Minimal color helper — Pulley/Fork_Lift (animation_classes.js) expect a
+    // Globals class with these getters. The full one lives in prototypes.js,
+    // but that file also defines the old site's page/menu framework, which
+    // this homepage doesn't use, so a small standalone version lives here instead.
+    class Globals {
+      static get_blue() { return color(100, 200, 250, 200); }
+      static get_green() { return color(200, 250, 100, 200); }
+      static get_orange() { return color(250, 200, 100, 200); }
+    }
+  </script>
+  <script src="/docs/js_functions/animation_classes.js?v=2"></script>
+  <script src="/docs/js_functions/home_hero_animation.js?v=3"></script>
+</body>
 </html>
